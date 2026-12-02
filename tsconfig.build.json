@@ -1,7 +1,5 @@
 {
   "extends": "./tsconfig.json",
-  "exclude": [
-    "test/**/*.spec.ts",
-  ],
-  "compilerOptions": {"outDir": "./lib/cjs"}
+  "include": ["src/**/*.ts"],
+  "compilerOptions": { "outDir": "./lib/cjs" }
 }
