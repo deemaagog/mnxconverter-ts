@@ -44,6 +44,7 @@ Coverage is fixture-driven (`test/fixtures/`). Status:
 | --- | --- | --- |
 | Basic notes, rests, chords | Supported | `basic`, `basic_chord_rest`, `basic_rest_without_type`, `basic_scale` |
 | Accidentals | Supported | `basic_accidentals` (`accidentalDisplay`) |
+| Stem direction | Partial | `stems` (`<stem>` `up`/`down` → `stemDirection`; `double`/`none` are ignored) |
 | Augmentation dots | Supported | `basic_aug_dots` |
 | Ties | Supported | `basic_ties`, `tie_side` (incl. `side`) |
 | Beams | Supported | Basic / hooks / over-barline / secondary breaks / grace beams on `part-measure.beams` (implied secondary-beam-breaks example not yet covered) |

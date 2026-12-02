@@ -47,6 +47,7 @@ import {
   BeamHook,
   UnstressMarking,
   Marking,
+  StemDirection,
 } from './score';
 
 const RHYTHM_TYPES = new Map([
@@ -670,6 +671,7 @@ class MusicXMLReader {
     const closedTupletNumbers: string[] = [];
     const eventMarkings: Marking[] = [];
     let timeMod: TupletRatio | null = null;
+    let stemDirection: StemDirection | undefined;
     let event;
 
     const note = new Note(this.score, `note${this.nextNoteId}`);
@@ -723,6 +725,14 @@ class MusicXMLReader {
         case 'rest':
           isRest = true;
           break;
+        case 'stem': {
+          // MNX can only force a direction. "double" and "none" have no equivalent and are ignored.
+          const stem = (el.textContent || '').trim();
+          if (stem === 'up' || stem === 'down') {
+            stemDirection = stem;
+          }
+          break;
+        }
         case 'time-modification':
           timeMod = this.parseTimeModification(el, noteType);
           break;
@@ -807,6 +817,11 @@ class MusicXMLReader {
     }
 
     event.eventItems.push(eventItem);
+
+    // A stem belongs to the whole event: for chords the first note that specifies it wins. Rests have no stem.
+    if (stemDirection && !isRest && !event.stemDirection) {
+      event.stemDirection = stemDirection;
+    }
 
     if (eventMarkings.length) {
       event.markings.push(...eventMarkings);

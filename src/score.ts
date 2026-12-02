@@ -313,6 +313,9 @@ export class GraceNoteGroup extends SequenceItem {
   events: Event[] = [];
 }
 
+/** Forced stem direction. Absent means the consumer decides automatically. */
+export type StemDirection = 'up' | 'down';
+
 export class Event extends SequenceItem {
   eventId: string;
   duration: RhythmicDuration;
@@ -320,6 +323,7 @@ export class Event extends SequenceItem {
   slurs: Slur[];
   markings: Marking[];
   isReferenced: boolean;
+  stemDirection?: StemDirection;
 
   constructor(
     parent: SequenceContent,
