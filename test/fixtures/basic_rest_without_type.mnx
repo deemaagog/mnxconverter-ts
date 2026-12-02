@@ -34,7 +34,8 @@
                         "octave": 4
                       }
                     }
-                  ]
+                  ],
+                  "stemDirection": "up"
                 },
                 {
                   "duration": {
@@ -47,7 +48,8 @@
                         "octave": 4
                       }
                     }
-                  ]
+                  ],
+                  "stemDirection": "up"
                 },
                 {
                   "duration": {
@@ -60,7 +62,8 @@
                         "octave": 4
                       }
                     }
-                  ]
+                  ],
+                  "stemDirection": "up"
                 },
                 {
                   "duration": {
@@ -73,7 +76,8 @@
                         "octave": 5
                       }
                     }
-                  ]
+                  ],
+                  "stemDirection": "down"
                 }
               ]
             }

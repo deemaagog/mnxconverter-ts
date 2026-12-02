@@ -353,6 +353,9 @@ class MNXWriter {
         this.encodeNote(note as Note)
       );
     }
+    if (event.stemDirection) {
+      result.stemDirection = event.stemDirection;
+    }
     if (event.slurs && event.slurs.length) {
       const encodedSlurs = event.slurs
         .map(slur => this.encodeSlur(slur))

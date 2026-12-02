@@ -56,7 +56,8 @@
                             "octave": 5
                           }
                         }
-                      ]
+                      ],
+                      "stemDirection": "down"
                     },
                     {
                       "duration": {
@@ -70,7 +71,8 @@
                             "octave": 5
                           }
                         }
-                      ]
+                      ],
+                      "stemDirection": "down"
                     }
                   ]
                 },
